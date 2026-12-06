@@ -1,0 +1,35 @@
+students = [
+    {"name": "Anil",   "skills": "python, sql, git",  "score": 78},
+    {"name": "Bhavya", "skills": "Python,Django",     "score": 91},
+    {"name": "Charan", "skills": "html, css, python", "score": 55},
+    {"name": "Divya",  "skills": "SQL, pandas",       "score": 84},
+]
+
+# 1
+def map_skills_to_students(student_list):
+    skill_map = {}
+    for student in student_list:
+
+        skills = [s.strip().lower() for s in student["skills"].split(",")]
+        for skill in skills:
+            if skill not in skill_map:
+                skill_map[skill] = []
+            skill_map[skill].append(student["name"])
+    return skill_map
+
+print("1. Skill Mapping:")
+print(map_skills_to_students(students))
+
+
+# 2
+high_scorers = [s["name"] for s in students if s["score"] >= 75]
+
+print("\n2. Students scoring 75 or more:")
+print(high_scorers)
+
+
+# 3.
+ranked_students = sorted(students, key=lambda s: s["score"], reverse=True)
+print("\n3. Ranked Students (Highest to Lowest):")
+for rank, student in enumerate(ranked_students, start=1):
+    print(f"{rank}. {student['name']} - {student['score']}")
